@@ -90,12 +90,12 @@ class WelcomeBot(commands.Bot):
         self.loop.create_task(start_web_server())
 
 
-bot = WelcomeBot(command_prefix="!", intents=intents, help_command=None)
+bot = WelcomeBot(command_prefix="!?", intents=intents, help_command=None)
 
 
 @bot.event
 async def on_ready():
-    print(f"KALYUG Welcome Bot Is Rdy: {bot.user}")
+    print(f" Welcome Bot Is Rdy: {bot.user}")
 
 
 @bot.event
