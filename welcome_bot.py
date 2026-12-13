@@ -1,13 +1,14 @@
-import discord
-from discord.ext import commands
+import asyncio
 import json
 import os
+from aiohttp import web
+import discord
+from discord.ext import commands
 
 intents = discord.Intents.default()
 intents.members = True
 intents.message_content = True
 
-bot = commands.Bot(command_prefix="!", intents=intents, help_command=None)
 DATA_FILE = "welcome_data.json"
 
 BANNER_URL = "https://cdn.discordapp.com/attachments/1426091149738639400/1581754631640584272/image0.gif?ex=6b20434b&is=6b1ef1cb&hm=e1919f3fa8c66a934898e145e75d53ac61c4538328c1d315122ab5e5cad9c676&"
@@ -67,6 +68,29 @@ async def send_welcome_payload(channel: discord.abc.Messageable, member: discord
     )
     embed = build_welcome_embed(member)
     await channel.send(content=content, embed=embed)
+
+
+async def health_handler(request):
+    return web.Response(text="KALYUG Welcome Bot is alive!")
+
+
+async def start_web_server():
+    app = web.Application()
+    app.router.add_get("/", health_handler)
+    app.router.add_get("/health", health_handler)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    port = int(os.getenv("PORT", 10000))
+    site = web.TCPSite(runner, "0.0.0.0", port)
+    await site.start()
+
+
+class WelcomeBot(commands.Bot):
+    async def setup_hook(self):
+        self.loop.create_task(start_web_server())
+
+
+bot = WelcomeBot(command_prefix="!", intents=intents, help_command=None)
 
 
 @bot.event
