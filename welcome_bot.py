@@ -11,7 +11,7 @@ intents.message_content = True
 
 DATA_FILE = "welcome_data.json"
 
-BANNER_URL = "https://cdn.discordapp.com/attachments/1426091149738639400/1581754631640584272/image0.gif?ex=6b20434b&is=6b1ef1cb&hm=e1919f3fa8c66a934898e145e75d53ac61c4538328c1d315122ab5e5cad9c676&"
+BANNER_URL = "https://cdn.discordapp.com/attachments/1558815692214632528/1582157775977320550/image0.gif?ex=6b21bac0&is=6b206940&hm=db89054b4dc4534ebb14f813dbf35bf76882a436b63751a2bfd6b6be15c47779&"
 
 
 def load_data():
